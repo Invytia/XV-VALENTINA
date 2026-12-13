@@ -219,7 +219,7 @@ select.input{appearance:none;-webkit-appearance:none;text-align-last:center;curs
         <div class="sparkle" style="top:-10px;right:-14px"></div></div>
       <div class="script">Marlene Díaz</div>
       <div class="amp">&amp;</div>
-      <div class="script">Antonio Cruz</div>
+      <div class="script" id="papa-nombre">Antonio Cruz</div>
     </section>
 
     <!-- Fecha -->
@@ -420,6 +420,9 @@ function observe(){
 
 /* PASES (?p=) */
 const q=new URLSearchParams(location.search);
+
+/* VERSIÓN DE PAPÁ (?s=2 → Mauricio Zamudio) */
+if(q.get('s')==='2'){document.getElementById('papa-nombre').textContent='Mauricio Zamudio'}
 let pases=parseInt(q.get('p'))||parseInt(q.get('pases'))||0;
 const WA="525633700757";
 if(pases>0){document.getElementById('pases').style.display='block';document.getElementById('ticket-n').innerText=pases}else{pases=10}
